@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-telegram-bg: #0f0f0f;
+  --color-telegram-panel: #212121;
+  --color-telegram-mine: #8774e1;
+  --color-telegram-theirs: #212121;
+  --color-telegram-input: #212121;
+  --color-telegram-text: #ffffff;
+  --color-telegram-muted: #aaaaaa;
+}
+
+body {
+  @apply bg-telegram-bg text-telegram-text h-screen m-0 font-sans antialiased overflow-hidden;
+  /* Telegram default chat background is often black or very dark gray in night mode */
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(135,116,225,0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(135,116,225,0.05) 0px, transparent 50%);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Telegram smooth appearance animations */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
